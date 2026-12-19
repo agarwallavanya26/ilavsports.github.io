@@ -5,7 +5,6 @@
 ========================================= */
 
 const cards = document.querySelectorAll(".project-card");
-
 const dotsContainer = document.querySelector(".dots");
 
 const prevButton = document.querySelector(".carousel-btn.prev");
@@ -15,7 +14,7 @@ let currentProject = 0;
 
 
 /* =========================================
-   GENERATE PROJECT DOTS AUTOMATICALLY
+   GENERATE PROJECT DOTS
 ========================================= */
 
 dotsContainer.innerHTML = "";
@@ -25,7 +24,6 @@ cards.forEach((card, index) => {
   const dot = document.createElement("button");
 
   dot.classList.add("dot");
-
   dot.setAttribute("aria-label", `Project ${index + 1}`);
 
   dot.addEventListener("click", () => {
@@ -51,21 +49,11 @@ function showProject(index) {
     (index + cards.length) % cards.length;
 
   cards.forEach((card, i) => {
-
-    card.classList.toggle(
-      "active",
-      i === currentProject
-    );
-
+    card.classList.toggle("active", i === currentProject);
   });
 
   dots.forEach((dot, i) => {
-
-    dot.classList.toggle(
-      "active",
-      i === currentProject
-    );
-
+    dot.classList.toggle("active", i === currentProject);
   });
 
 }
@@ -76,15 +64,11 @@ function showProject(index) {
 ========================================= */
 
 prevButton.addEventListener("click", () => {
-
   showProject(currentProject - 1);
-
 });
 
 nextButton.addEventListener("click", () => {
-
   showProject(currentProject + 1);
-
 });
 
 
@@ -100,9 +84,7 @@ document.querySelectorAll(".project-card").forEach(card => {
   const slidePrev = card.querySelector(".slide-prev");
   const slideNext = card.querySelector(".slide-next");
 
-  if (!slides.length || !slidePrev || !slideNext) {
-    return;
-  }
+  if (!slides.length || !slidePrev || !slideNext) return;
 
   let currentSlide = 0;
 
@@ -112,21 +94,11 @@ document.querySelectorAll(".project-card").forEach(card => {
       (index + slides.length) % slides.length;
 
     slides.forEach((slide, i) => {
-
-      slide.classList.toggle(
-        "active",
-        i === currentSlide
-      );
-
+      slide.classList.toggle("active", i === currentSlide);
     });
 
     slideDots.forEach((dot, i) => {
-
-      dot.classList.toggle(
-        "active",
-        i === currentSlide
-      );
-
+      dot.classList.toggle("active", i === currentSlide);
     });
 
   }
@@ -140,14 +112,85 @@ document.querySelectorAll(".project-card").forEach(card => {
   });
 
   slideDots.forEach((dot, index) => {
-
     dot.addEventListener("click", () => {
       showSlide(index);
     });
-
   });
 
   showSlide(0);
+
+});
+
+
+/* =========================================
+   IMAGE LIGHTBOX
+========================================= */
+
+// Create lightbox
+const lightbox = document.createElement("div");
+
+lightbox.className = "lightbox";
+
+lightbox.innerHTML = `
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <img class="lightbox-image" src="" alt="">
+`;
+
+document.body.appendChild(lightbox);
+
+const enlargedImage = lightbox.querySelector(".lightbox-image");
+const closeLightbox = lightbox.querySelector(".lightbox-close");
+
+
+// Click any project slide to enlarge
+document.addEventListener("click", function(e) {
+
+  const image = e.target.closest(".project-slide");
+
+  if (!image) return;
+
+  e.preventDefault();
+
+  enlargedImage.src = image.src;
+  enlargedImage.alt = image.alt;
+
+  lightbox.classList.add("show");
+
+  document.body.style.overflow = "hidden";
+
+});
+
+
+// Close lightbox
+function hideLightbox() {
+
+  lightbox.classList.remove("show");
+
+  document.body.style.overflow = "";
+
+  enlargedImage.src = "";
+
+}
+
+closeLightbox.addEventListener("click", hideLightbox);
+
+
+// Close by clicking dark background
+lightbox.addEventListener("click", function(e) {
+
+  if (e.target === lightbox) {
+    hideLightbox();
+  }
+
+});
+
+
+// Close using Escape
+document.addEventListener("keydown", function(e) {
+
+  if (e.key === "Escape") {
+    hideLightbox();
+  }
 
 });
 
@@ -158,55 +201,3 @@ document.querySelectorAll(".project-card").forEach(card => {
 
 showProject(0);
 
-
-
-/* =========================================
-   PROJECT IMAGE LIGHTBOX
-========================================= */
-
-// Create lightbox
-const lightbox = document.createElement("div");
-lightbox.className = "lightbox";
-
-lightbox.innerHTML = `
-  <button class="lightbox-close" aria-label="Close">&times;</button>
-  <img src="" alt="Enlarged project image">
-`;
-
-document.body.appendChild(lightbox);
-
-const lightboxImage = lightbox.querySelector("img");
-const closeButton = lightbox.querySelector(".lightbox-close");
-
-// Detect clicks on project images
-document.querySelector(".carousel").addEventListener("click", function(e) {
-
-  const clickedImage = e.target.closest(".project-slide");
-
-  if (!clickedImage) return;
-
-  lightboxImage.src = clickedImage.src;
-  lightboxImage.alt = clickedImage.alt;
-
-  lightbox.classList.add("show");
-
-});
-
-// Close button
-closeButton.addEventListener("click", function() {
-  lightbox.classList.remove("show");
-});
-
-// Close outside image
-lightbox.addEventListener("click", function(e) {
-  if (e.target === lightbox) {
-    lightbox.classList.remove("show");
-  }
-});
-
-// Escape key
-document.addEventListener("keydown", function(e) {
-  if (e.key === "Escape") {
-    lightbox.classList.remove("show");
-  }
-});
