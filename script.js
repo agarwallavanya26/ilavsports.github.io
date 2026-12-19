@@ -202,3 +202,44 @@ document.addEventListener("keydown", function(e) {
 
 showProject(0);
 
+
+/* =========================================
+   HERO LOGO - MOUSE FOLLOW EFFECT
+========================================= */
+
+const heroLogo = document.querySelector(".hero-logo");
+
+const heroArt = document.querySelector(".hero-art");
+
+if (heroLogo && heroArt) {
+
+  heroArt.addEventListener("mousemove", (e) => {
+
+    const rect = heroArt.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateY = ((x - centerX) / centerX) * 12;
+    const rotateX = ((centerY - y) / centerY) * 12;
+
+    heroLogo.style.transform =
+      `rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotate(-5deg) scale(1.04)`;
+
+    heroLogo.style.transition = "transform 0.1s ease-out";
+
+  });
+
+  heroArt.addEventListener("mouseleave", () => {
+
+    heroLogo.style.transform = "rotate(-5deg)";
+
+    heroLogo.style.transition = "transform 0.5s ease";
+
+  });
+
+}
+
