@@ -801,12 +801,11 @@ h2 em {
 /* Show active card */
 
 .project-card.active {
-
   display: grid;
-
-  animation:
-    slideIn 0.45s ease;
-
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 420px;
+  width: 100%;
+  animation: slideIn 0.45s ease;
 }
 
 
@@ -1759,8 +1758,10 @@ footer {
   justify-content: center;
   gap: 15px;
   padding: 55px 25px 25px;
+  min-width: 0;
+  min-height: 420px;
+  position: relative;
 }
-
 .thomas-visual .project-tag {
   position: absolute;
   top: 20px;
@@ -1860,5 +1861,41 @@ footer {
 
   .project-slide {
     height: 240px;
+  }
+}
+
+/* THOMAS CUP LAYOUT FIX */
+
+.carousel {
+  width: 100%;
+  overflow: hidden;
+}
+
+.project-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.project-card.active {
+  display: grid;
+}
+
+.project-visual {
+  min-width: 0;
+}
+
+.slide-carousel {
+  width: 100%;
+  min-width: 0;
+}
+
+.project-info {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 850px) {
+  .project-card.active {
+    grid-template-columns: 1fr;
   }
 }
