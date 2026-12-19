@@ -324,23 +324,34 @@ h2 em {
   border: 17px solid var(--sky);
 }
 
+
 .hero-logo {
-  width: 320px;
-  height: 320px;
-  background: rgba(255, 255, 255, 0.94);
-  border-radius: 42% 58% 54% 46%;
-  transform: rotate(-5deg);
+  width: 350px;
+  height: 350px;
+
+  background: #ffffff;
+  border-radius: 50%;
+
   display: grid;
   place-items: center;
+
   box-shadow: 0 25px 60px rgba(0, 48, 91, 0.25);
+
   z-index: 2;
   overflow: hidden;
+
+  transform: rotate(-5deg);
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .hero-logo img {
-  width: 125%;
-  height: 125%;
-  object-fit: cover;
+  width: 90%;
+  height: 90%;
+
+  object-fit: contain;
+  object-position: center;
+
   transform: rotate(5deg);
 }
 
