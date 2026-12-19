@@ -1273,3 +1273,274 @@ footer {
 
     transform: rotate(5deg);
 }
+
+/* =========================================
+   26. INTERACTIVE BLOG CARDS
+========================================= */
+
+/* Shared card adjustments */
+
+.blog-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.blog-card h3 {
+  margin-top: 12px;
+}
+
+
+/* =========================================
+   27. BGT 2027 PREDICTION POLL
+========================================= */
+
+.prediction-poll {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.poll-btn {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.poll-btn:hover {
+  background: white;
+  color: var(--navy);
+  transform: translateX(4px);
+}
+
+.poll-btn:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.poll-results {
+  margin-top: 12px;
+}
+
+.poll-result {
+  margin-bottom: 14px;
+}
+
+.poll-result-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.poll-bar {
+  height: 9px;
+  width: 100%;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.poll-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--bright);
+  border-radius: 20px;
+  transition: width 0.6s ease;
+}
+
+.poll-message {
+  color: #8ee5ff;
+  font-size: 0.75rem;
+  font-weight: 900;
+  margin-top: 12px;
+}
+
+
+/* =========================================
+   28. ASIAN GAMES ATHLETICS MEDAL COUNTER
+========================================= */
+
+.medal-counter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.medal-item {
+  padding: 13px 5px;
+  border-radius: 13px;
+  text-align: center;
+  background: rgba(7,85,140,0.07);
+}
+
+.medal-item strong {
+  display: block;
+  font-family: "Bungee";
+  font-size: 1.7rem;
+  color: var(--navy);
+}
+
+.medal-item span {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #587385;
+}
+
+.gold-medal {
+  border-bottom: 4px solid #e5b83e;
+}
+
+.silver-medal {
+  border-bottom: 4px solid #a8b8c5;
+}
+
+.bronze-medal {
+  border-bottom: 4px solid #bd8055;
+}
+
+.medal-total {
+  margin-top: 15px;
+  padding: 13px;
+  background: var(--navy);
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.medal-total span {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.medal-total strong {
+  font-family: "Bungee";
+  font-size: 1.5rem;
+  color: #8ee5ff;
+}
+
+
+/* =========================================
+   29. SQUASH RISING GRAPH
+========================================= */
+
+.squash-graph-container {
+  position: relative;
+  margin-top: 25px;
+  width: 100%;
+  min-height: 180px;
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    #eafcff,
+    #c9f2f8
+  );
+  overflow: hidden;
+  padding: 12px;
+}
+
+#squashGraph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.squash-grid {
+  stroke: rgba(7,85,140,0.17);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.squash-area {
+  fill: rgba(39,174,232,0.2);
+}
+
+.squash-line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.graph-endpoint {
+  fill: var(--navy);
+  stroke: white;
+  stroke-width: 3;
+}
+
+#squashRacket {
+  position: absolute;
+  width: 48px;
+  height: 65px;
+  top: 15%;
+  left: 70%;
+  pointer-events: none;
+  transform: rotate(-25deg);
+  transition: left 0.12s ease, top 0.12s ease;
+  filter: drop-shadow(0 5px 5px rgba(0,50,90,0.2));
+  z-index: 2;
+}
+
+.squash-caption {
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   30. INTERACTIVE CARD RESPONSIVENESS
+========================================= */
+
+@media (max-width: 850px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-card {
+    min-height: auto;
+  }
+
+  .squash-graph-container {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 520px) {
+  .blog-card {
+    padding: 24px;
+  }
+
+  .medal-item strong {
+    font-size: 1.4rem;
+  }
+
+  .poll-btn {
+    font-size: 0.78rem;
+  }
+
+  .squash-graph-container {
+    min-height: 160px;
+  }
+}
