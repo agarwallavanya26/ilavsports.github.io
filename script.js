@@ -240,3 +240,184 @@ if (heroArt && heroLogo) {
   });
 
 }
+
+
+/* =========================================
+   31. BGT 2027 PREDICTION POLL
+========================================= */
+
+const pollButtons = document.querySelectorAll(".poll-btn");
+
+const pollAusCount = document.querySelector(".poll-aus-count");
+const pollIndCount = document.querySelector(".poll-ind-count");
+
+const pollAusFill = document.querySelector(".poll-aus-fill");
+const pollIndFill = document.querySelector(".poll-ind-fill");
+
+const pollMessage = document.querySelector(".poll-message");
+
+let pollVotes = {
+  australia: 0,
+  india: 0
+};
+
+pollButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const vote = button.dataset.vote;
+
+    if (!vote || !pollVotes.hasOwnProperty(vote)) return;
+
+    pollVotes[vote]++;
+
+    const total = pollVotes.australia + pollVotes.india;
+
+    const ausPercentage = Math.round(
+      (pollVotes.australia / total) * 100
+    );
+
+    const indPercentage = 100 - ausPercentage;
+
+    if (pollAusCount) {
+      pollAusCount.textContent = `${ausPercentage}%`;
+    }
+
+    if (pollIndCount) {
+      pollIndCount.textContent = `${indPercentage}%`;
+    }
+
+    if (pollAusFill) {
+      pollAusFill.style.width = `${ausPercentage}%`;
+    }
+
+    if (pollIndFill) {
+      pollIndFill.style.width = `${indPercentage}%`;
+    }
+
+    pollButtons.forEach(btn => {
+      btn.disabled = true;
+    });
+
+    if (pollMessage) {
+      pollMessage.textContent = "Your prediction has been counted!";
+    }
+
+  });
+
+});
+
+
+/* =========================================
+   32. ATHLETICS MEDAL COUNTER ANIMATION
+========================================= */
+
+const medalNumbers = document.querySelectorAll(".medal-number");
+const totalNumber = document.querySelector(".total-number");
+
+function animateCounter(element) {
+
+  if (!element) return;
+
+  const target = Number(element.dataset.target);
+
+  if (!Number.isFinite(target)) return;
+
+  const duration = 1200;
+  const startTime = performance.now();
+
+  function updateCounter(currentTime) {
+
+    const progress = Math.min(
+      (currentTime - startTime) / duration,
+      1
+    );
+
+    const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+    element.textContent = Math.round(
+      target * easedProgress
+    );
+
+    if (progress < 1) {
+      requestAnimationFrame(updateCounter);
+    }
+
+  }
+
+  requestAnimationFrame(updateCounter);
+
+}
+
+
+// Animate when the medal card enters the screen
+
+const medalCard = document.querySelector(".athletics-card");
+
+if (medalCard) {
+
+  const medalObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        medalNumbers.forEach(animateCounter);
+        animateCounter(totalNumber);
+
+        medalObserver.unobserve(medalCard);
+
+      }
+
+    });
+
+  }, { threshold: 0.4 });
+
+  medalObserver.observe(medalCard);
+
+}
+
+
+/* =========================================
+   33. SQUASH GRAPH - RACKET MOVEMENT
+========================================= */
+
+const squashContainer = document.querySelector(
+  ".squash-graph-container"
+);
+
+const squashRacket = document.querySelector("#squashRacket");
+
+if (squashContainer && squashRacket) {
+
+  squashContainer.addEventListener("pointermove", event => {
+
+    const rect = squashContainer.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    const racketX = Math.max(
+      0,
+      Math.min(x - 20, rect.width - 48)
+    );
+
+    const racketY = Math.max(
+      0,
+      Math.min(y - 30, rect.height - 65)
+    );
+
+    squashRacket.style.left = `${racketX}px`;
+    squashRacket.style.top = `${racketY}px`;
+
+  });
+
+  squashContainer.addEventListener("pointerleave", () => {
+
+    squashRacket.style.left = "70%";
+    squashRacket.style.top = "15%";
+
+  });
+
+}
+
