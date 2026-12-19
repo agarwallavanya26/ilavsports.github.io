@@ -1746,3 +1746,119 @@ footer {
   }
 
 }
+
+/* =========================================
+   THOMAS CUP INNER IMAGE CAROUSEL
+========================================= */
+
+.thomas-visual {
+  background: linear-gradient(135deg, #07558c, #24b9ee);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 55px 25px 25px;
+}
+
+.thomas-visual .project-tag {
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  z-index: 2;
+}
+
+.slide-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-track {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+}
+
+.project-slide {
+  display: none;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background: white;
+}
+
+.project-slide.active {
+  display: block;
+  animation: slideIn 0.35s ease;
+}
+
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: var(--navy);
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.slide-btn:hover {
+  background: var(--pale);
+}
+
+.slide-prev {
+  left: 8px;
+}
+
+.slide-next {
+  right: 8px;
+}
+
+.slide-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.slide-dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  cursor: pointer;
+}
+
+.slide-dot.active {
+  width: 22px;
+  border-radius: 8px;
+  background: white;
+}
+
+.project-tools {
+  margin-top: 18px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--blue);
+}
+
+@media (max-width: 768px) {
+  .thomas-visual {
+    min-height: 330px;
+    padding: 60px 15px 20px;
+  }
+
+  .project-slide {
+    height: 240px;
+  }
+}
