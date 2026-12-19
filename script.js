@@ -1,16 +1,42 @@
+
 /* =========================================
    ILAV SPORTS
    MAIN PROJECT CAROUSEL
 ========================================= */
 
 const cards = document.querySelectorAll(".project-card");
-const dots = document.querySelectorAll(".dots .dot");
+
+const dotsContainer = document.querySelector(".dots");
 
 const prevButton = document.querySelector(".carousel-btn.prev");
 const nextButton = document.querySelector(".carousel-btn.next");
 
 let currentProject = 0;
-let autoPlayTimer;
+
+
+/* =========================================
+   GENERATE PROJECT DOTS AUTOMATICALLY
+========================================= */
+
+dotsContainer.innerHTML = "";
+
+cards.forEach((card, index) => {
+
+  const dot = document.createElement("button");
+
+  dot.classList.add("dot");
+
+  dot.setAttribute("aria-label", `Project ${index + 1}`);
+
+  dot.addEventListener("click", () => {
+    showProject(index);
+  });
+
+  dotsContainer.appendChild(dot);
+
+});
+
+const dots = dotsContainer.querySelectorAll(".dot");
 
 
 /* =========================================
@@ -19,21 +45,27 @@ let autoPlayTimer;
 
 function showProject(index) {
 
+  if (!cards.length) return;
+
   currentProject =
     (index + cards.length) % cards.length;
 
   cards.forEach((card, i) => {
+
     card.classList.toggle(
       "active",
       i === currentProject
     );
+
   });
 
   dots.forEach((dot, i) => {
+
     dot.classList.toggle(
       "active",
       i === currentProject
     );
+
   });
 
 }
@@ -44,36 +76,16 @@ function showProject(index) {
 ========================================= */
 
 prevButton.addEventListener("click", () => {
+
   showProject(currentProject - 1);
-  restartAutoPlay();
+
 });
 
 nextButton.addEventListener("click", () => {
+
   showProject(currentProject + 1);
-  restartAutoPlay();
+
 });
-
-
-dots.forEach((dot, index) => {
-  dot.addEventListener("click", () => {
-    showProject(index);
-    restartAutoPlay();
-  });
-});
-
-
-/* =========================================
-   MAIN CAROUSEL AUTO PLAY
-========================================= */
-
-function startAutoPlay() {
-  // Automatic switching disabled
-}
-
-function restartAutoPlay() {
-  clearInterval(autoPlayTimer);
-  startAutoPlay();
-}
 
 
 /* =========================================
@@ -94,28 +106,30 @@ document.querySelectorAll(".project-card").forEach(card => {
 
   let currentSlide = 0;
 
-
   function showSlide(index) {
 
     currentSlide =
       (index + slides.length) % slides.length;
 
     slides.forEach((slide, i) => {
+
       slide.classList.toggle(
         "active",
         i === currentSlide
       );
+
     });
 
     slideDots.forEach((dot, i) => {
+
       dot.classList.toggle(
         "active",
         i === currentSlide
       );
+
     });
 
   }
-
 
   slidePrev.addEventListener("click", () => {
     showSlide(currentSlide - 1);
@@ -125,13 +139,13 @@ document.querySelectorAll(".project-card").forEach(card => {
     showSlide(currentSlide + 1);
   });
 
-
   slideDots.forEach((dot, index) => {
+
     dot.addEventListener("click", () => {
       showSlide(index);
     });
-  });
 
+  });
 
   showSlide(0);
 
@@ -143,4 +157,5 @@ document.querySelectorAll(".project-card").forEach(card => {
 ========================================= */
 
 showProject(0);
-startAutoPlay();
+
+
