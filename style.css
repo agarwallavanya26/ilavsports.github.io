@@ -1236,16 +1236,24 @@ footer {
   display: none;
 }
 
+
+
+
+/* FIX MAIN LOGO CIRCLE */
+
 .hero-logo {
   width: 350px;
   height: 350px;
+
   border-radius: 50%;
   background: #ffffff;
 
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  overflow: hidden;
+  overflow: visible;
+
   transform-style: preserve-3d;
   will-change: transform;
 
@@ -1253,9 +1261,13 @@ footer {
 }
 
 .hero-logo img {
-  width: 78%;
-  height: 78%;
+  width: 85%;
+  height: auto;
+
+  max-width: 100%;
   object-fit: contain;
   object-position: center;
+
   transform: rotate(5deg);
 }
+
