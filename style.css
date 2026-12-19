@@ -756,7 +756,8 @@ h2 em {
 /* Both projects now share the same blue visual panel */
 
 .thomas-visual,
-.ipl-visual {
+.ipl-visual,
+.wpl-visual {
   background: linear-gradient(135deg, #07558c, #24b9ee);
   display: flex;
   flex-direction: column;
@@ -770,7 +771,8 @@ h2 em {
 }
 
 .thomas-visual .project-tag,
-.ipl-visual .project-tag {
+.ipl-visual .project-tag,
+.wpl-visual .project-tag {
   position: absolute;
   top: 20px;
   left: 25px;
@@ -1038,7 +1040,8 @@ footer {
   }
 
   .thomas-visual,
-  .ipl-visual {
+  .ipl-visual,
+  .wpl-visual {
     min-height: 330px;
   }
 
@@ -1119,7 +1122,8 @@ footer {
   }
 
   .thomas-visual,
-  .ipl-visual {
+  .ipl-visual,
+  .wpl-visual {
     min-height: 300px;
     padding: 60px 15px 20px;
   }
