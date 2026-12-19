@@ -1212,3 +1212,12 @@ footer {
 .project-slide {
   cursor: zoom-in;
 }
+
+.hero-art {
+  perspective: 1000px;
+}
+
+.hero-logo {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
