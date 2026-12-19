@@ -159,16 +159,17 @@ document.querySelectorAll(".project-card").forEach(card => {
 showProject(0);
 
 
+
 /* =========================================
    PROJECT IMAGE LIGHTBOX
 ========================================= */
 
+// Create lightbox
 const lightbox = document.createElement("div");
-
 lightbox.className = "lightbox";
 
 lightbox.innerHTML = `
-  <button class="lightbox-close">&times;</button>
+  <button class="lightbox-close" aria-label="Close">&times;</button>
   <img src="" alt="Enlarged project image">
 `;
 
@@ -177,40 +178,35 @@ document.body.appendChild(lightbox);
 const lightboxImage = lightbox.querySelector("img");
 const closeButton = lightbox.querySelector(".lightbox-close");
 
-// Open image
+// Detect clicks on project images
 document.querySelector(".carousel").addEventListener("click", function(e) {
 
-  const clickedImage = e.target.closest("img");
+  const clickedImage = e.target.closest(".project-slide");
 
   if (!clickedImage) return;
 
-  e.preventDefault();
-
   lightboxImage.src = clickedImage.src;
-  lightboxImage.alt = clickedImage.alt || "Project image";
+  lightboxImage.alt = clickedImage.alt;
 
   lightbox.classList.add("show");
 
 });
 
-// Close using cross
+// Close button
 closeButton.addEventListener("click", function() {
   lightbox.classList.remove("show");
 });
 
-// Close by clicking outside image
+// Close outside image
 lightbox.addEventListener("click", function(e) {
   if (e.target === lightbox) {
     lightbox.classList.remove("show");
   }
 });
 
-// Close using Escape
+// Escape key
 document.addEventListener("keydown", function(e) {
   if (e.key === "Escape") {
     lightbox.classList.remove("show");
   }
 });
-
-
-
