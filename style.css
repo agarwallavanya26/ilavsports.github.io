@@ -1244,15 +1244,16 @@ footer {
 
 /* IMAGE LIGHTBOX */
 
+
 .lightbox {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 9999;
-  background: rgba(0, 0, 0, 0.92);
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.94);
   justify-content: center;
   align-items: center;
-  padding: 30px;
+  padding: 25px;
 }
 
 .lightbox.show {
@@ -1262,8 +1263,10 @@ footer {
 .lightbox img {
   max-width: 90%;
   max-height: 90vh;
+  width: auto;
+  height: auto;
   object-fit: contain;
-  border-radius: 10px;
+  cursor: default;
 }
 
 .lightbox-close {
@@ -1271,13 +1274,12 @@ footer {
   top: 20px;
   right: 30px;
   color: white;
-  font-size: 38px;
+  font-size: 40px;
   background: none;
   border: none;
   cursor: pointer;
 }
 
-.project-card img {
+.project-slide {
   cursor: zoom-in;
 }
-
