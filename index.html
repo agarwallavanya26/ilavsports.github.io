@@ -714,121 +714,238 @@
 
 
 
-      <div class="blog-grid">
+      
+<div class="blog-grid">
 
+  <!-- BLOG 1: BGT PREDICTION POLL -->
 
-        <!-- BLOG 1 -->
+  <article class="blog-card featured-blog">
 
-        <article class="blog-card featured-blog">
+    <div class="blog-number">01</div>
 
-          <div class="blog-number">
-            01
-          </div>
+    <p class="blog-category">CRICKET / BGT 2027</p>
 
+    <h3>BGT 2027 is just around the corner!</h3>
 
-          <p class="blog-category">
-            CRICKET / BGT 2027
-          </p>
+    <p>
+      Almost one month to BGT!
+      Will Aussies defend the trophy or will
+      our Men in Blue have the last laugh?
+    </p>
 
+    <div class="prediction-poll">
 
-          <h3>
-            BGT 2027 is just around the corner!
-          </h3>
+      <span class="poll-heading">MAKE YOUR PREDICTION</span>
 
+      <div class="poll-buttons">
 
-          <p>
+        <button class="poll-btn" data-vote="australia">
+          🇦🇺 Aussies will defend
+        </button>
 
-            Almost one month to BGT! 
-            Will Aussies defend the 
-            trophy or will our Men in Blue
-            have the last laugh?
-
-          </p>
-
-
-          <a href="#">
-            Read article →
-          </a>
-
-        </article>
-
-
-
-        <!-- BLOG 2 -->
-
-        <article class="blog-card">
-
-          <div class="blog-number">
-            02
-          </div>
-
-
-          <p class="blog-category">
-            ATHLETICS / ASIAN GAMES 2026
-          </p>
-
-
-          <h3>
-            Indian Athletics record calender year!
-          </h3>
-
-
-          <p>
-
-            Athletics touched the pinnacle
-            of class in 2026 as it became the 
-            sport with highest number of 
-            medals in both the Commonwealth
-            Games 2026 and Asian Games 2026!
-    
-
-          </p>
-
-
-          <a href="#">
-            Read article →
-          </a>
-
-        </article>
-
-
-
-        <!-- BLOG 3 -->
-
-        <article class="blog-card">
-
-          <div class="blog-number">
-            03
-          </div>
-
-
-          <p class="blog-category">
-            SQUASH / IN A NUTSHELL
-          </p>
-
-
-          <h3>
-            India's rise in Squash
-          </h3>
-
-
-          <p>
-
-            India is seeing a steady rise in Squash,
-            with the hardwork and consistency finally 
-            transforming into ttiles and wins!
-
-          </p>
-
-
-          <a href="#">
-            Read article →
-          </a>
-
-        </article>
-
+        <button class="poll-btn" data-vote="india">
+          🇮🇳 India will have the last laugh
+        </button>
 
       </div>
+
+      <div class="poll-results" aria-live="polite">
+
+        <div class="poll-result">
+          <span>🇦🇺 Australia</span>
+          <span class="poll-aus-count">0%</span>
+        </div>
+
+        <div class="poll-bar">
+          <div class="poll-bar-fill poll-aus-fill"></div>
+        </div>
+
+        <div class="poll-result">
+          <span>🇮🇳 India</span>
+          <span class="poll-ind-count">0%</span>
+        </div>
+
+        <div class="poll-bar">
+          <div class="poll-bar-fill poll-ind-fill"></div>
+        </div>
+
+      </div>
+
+      <p class="poll-message" aria-live="polite">
+        Cast your prediction!
+      </p>
+
+    </div>
+
+  </article>
+
+
+  <!-- BLOG 2: ATHLETICS MEDAL COUNTER -->
+
+  <article class="blog-card athletics-card">
+
+    <div class="blog-number">02</div>
+
+    <p class="blog-category">
+      ATHLETICS / ASIAN GAMES 2026
+    </p>
+
+    <h3>Indian Athletics: A record-breaking year!</h3>
+
+    <p>
+      India's athletes made their mark at the
+      2026 Asian Games. Here's a look at the
+      medal haul!
+    </p>
+
+    <div class="medal-counter">
+
+      <span class="medal-heading">
+        INDIA'S MEDAL TALLY
+      </span>
+
+      <div class="medal-grid">
+
+        <div class="medal-box gold-medal">
+          <span class="medal-icon">🥇</span>
+          <strong class="medal-number" data-target="1">0</strong>
+          <span>GOLD</span>
+        </div>
+
+        <div class="medal-box silver-medal">
+          <span class="medal-icon">🥈</span>
+          <strong class="medal-number" data-target="9">0</strong>
+          <span>SILVER</span>
+        </div>
+
+        <div class="medal-box bronze-medal">
+          <span class="medal-icon">🥉</span>
+          <strong class="medal-number" data-target="14">0</strong>
+          <span>BRONZE</span>
+        </div>
+
+      </div>
+
+      <div class="total-medals">
+        <span>TOTAL MEDALS</span>
+        <strong class="total-number" data-target="24">0</strong>
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- BLOG 3: SQUASH RISE GRAPH -->
+
+  <article class="blog-card squash-card">
+
+    <div class="blog-number">03</div>
+
+    <p class="blog-category">
+      SQUASH / IN A NUTSHELL
+    </p>
+
+    <h3>India's rise in Squash</h3>
+
+    <p>
+      India is seeing a steady rise in Squash,
+      with hard work and consistency finally
+      transforming into titles and wins!
+    </p>
+
+    <div class="squash-graph-container">
+
+      <span class="graph-heading">
+        THE RISE OF INDIAN SQUASH
+      </span>
+
+      <div class="squash-graph" id="squashGraph">
+
+        <svg
+          class="squash-chart"
+          viewBox="0 0 320 180"
+          preserveAspectRatio="none"
+          aria-label="Decorative rising squash trajectory"
+        >
+
+          <!-- Graph grid -->
+
+          <line x1="10" y1="30" x2="310" y2="30"/>
+          <line x1="10" y1="75" x2="310" y2="75"/>
+          <line x1="10" y1="120" x2="310" y2="120"/>
+          <line x1="10" y1="160" x2="310" y2="160"/>
+
+          <!-- Rising graph -->
+
+          <path
+            class="squash-area"
+            d="M10 150
+               C55 140, 70 130, 105 118
+               S160 95, 190 85
+               S245 48, 310 15
+               L310 160 L10 160 Z"
+          />
+
+          <path
+            class="squash-line"
+            d="M10 150
+               C55 140, 70 130, 105 118
+               S160 95, 190 85
+               S245 48, 310 15"
+          />
+
+          <circle cx="310" cy="15" r="5"
+                  class="graph-endpoint"/>
+
+        </svg>
+
+        <!-- Cursor-following squash racket -->
+
+        <div class="squash-racket" id="squashRacket">
+
+          <svg viewBox="0 0 60 100"
+               xmlns="http://www.w3.org/2000/svg">
+
+            <ellipse
+              cx="30" cy="29"
+              rx="19" ry="27"
+              fill="none"
+              stroke="#07558c"
+              stroke-width="4"
+            />
+
+            <path
+              d="M30 56 L30 91"
+              stroke="#07558c"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+
+            <path
+              d="M21 8 L39 50 M39 8 L21 50
+                 M12 29 L48 29"
+              stroke="#27aee8"
+              stroke-width="1"
+              opacity="0.8"
+            />
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="graph-labels">
+        <span>THE JOURNEY</span>
+        <span>THE FUTURE ↗</span>
+      </div>
+
+    </div>
+
+  </article>
+
+</div>
 
     </section>
 
