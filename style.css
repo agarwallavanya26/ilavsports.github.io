@@ -1232,3 +1232,6 @@ footer {
   transform-style: preserve-3d;
   will-change: transform;
 }
+.orb-large {
+  display: none;
+}
