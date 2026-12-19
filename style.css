@@ -107,8 +107,7 @@ button {
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.9);
 
-  box-shadow:
-    0 8px 30px rgba(0, 66, 110, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 66, 110, 0.08);
 
   border-radius: 18px;
   backdrop-filter: blur(12px);
@@ -159,13 +158,8 @@ nav a:hover {
   padding: 12px 19px;
   border-radius: 12px;
   font-weight: 900;
-
-  box-shadow:
-    0 8px 18px rgba(0, 73, 123, 0.2);
-
-  transition:
-    transform 0.2s,
-    background 0.2s;
+  box-shadow: 0 8px 18px rgba(0, 73, 123, 0.2);
+  transition: transform 0.2s, background 0.2s;
 }
 
 .nav-button:hover {
@@ -246,13 +240,8 @@ h2 em {
   padding: 12px 19px;
   border-radius: 12px;
   font-weight: 900;
-
-  box-shadow:
-    0 8px 18px rgba(0, 73, 123, 0.2);
-
-  transition:
-    transform 0.2s,
-    background 0.2s;
+  box-shadow: 0 8px 18px rgba(0, 73, 123, 0.2);
+  transition: transform 0.2s, background 0.2s;
 }
 
 .primary-button:hover {
@@ -321,14 +310,7 @@ h2 em {
 .orb-large {
   width: 410px;
   height: 410px;
-
-  background:
-    linear-gradient(
-      145deg,
-      #0b6fae,
-      #20b7ed
-    );
-
+  background: linear-gradient(145deg, #0b6fae, #20b7ed);
   box-shadow:
     20px 25px 0 rgba(255, 255, 255, 0.55),
     var(--shadow);
@@ -349,13 +331,9 @@ h2 em {
   background: rgba(255, 255, 255, 0.94);
   border-radius: 42% 58% 54% 46%;
   transform: rotate(-5deg);
-
   display: grid;
   place-items: center;
-
-  box-shadow:
-    0 25px 60px rgba(0, 48, 91, 0.25);
-
+  box-shadow: 0 25px 60px rgba(0, 48, 91, 0.25);
   z-index: 2;
   overflow: hidden;
 }
@@ -376,17 +354,12 @@ h2 em {
   position: absolute;
   z-index: 4;
   padding: 12px 16px;
-
   background: white;
   border: 2px solid var(--navy);
-
-  box-shadow:
-    7px 7px 0 var(--navy);
-
+  box-shadow: 7px 7px 0 var(--navy);
   font-size: 0.72rem;
   font-weight: 900;
   letter-spacing: 1.2px;
-
   display: flex;
   gap: 20px;
   align-items: center;
@@ -413,13 +386,11 @@ h2 em {
   background: var(--navy);
   color: white;
   padding: 16px 0;
-
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 26px;
-
   font-weight: 900;
   font-size: 0.74rem;
   letter-spacing: 2px;
@@ -477,8 +448,6 @@ h2 em {
   border-radius: 28px;
 }
 
-/* Every project card */
-
 .project-card {
   display: none;
   width: 100%;
@@ -486,14 +455,9 @@ h2 em {
   grid-template-columns: 1.05fr 0.95fr;
   min-height: 420px;
   background: white;
-
   box-shadow: var(--shadow);
-
-  border:
-    1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
-
-/* Only active card is visible */
 
 .project-card.active {
   display: grid;
@@ -526,18 +490,12 @@ h2 em {
   min-height: 420px;
   overflow: hidden;
   padding: 30px;
-
   display: flex;
   align-items: flex-end;
 }
 
 .visual-1 {
-  background:
-    linear-gradient(
-      135deg,
-      #07558c,
-      #24b9ee
-    );
+  background: linear-gradient(135deg, #07558c, #24b9ee);
 }
 
 .visual-2 {
@@ -552,11 +510,9 @@ h2 em {
   position: absolute;
   top: 26px;
   left: 30px;
-
   font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 1.5px;
-
   padding: 8px 11px;
   background: white;
   color: var(--navy);
@@ -579,7 +535,6 @@ h2 em {
 .chart-bars {
   position: absolute;
   inset: 100px 40px 50px;
-
   display: flex;
   align-items: end;
   gap: 15px;
@@ -651,16 +606,12 @@ h2 em {
   height: 240px;
   border-radius: 50%;
   margin: auto;
-
   display: grid;
   place-items: center;
-
-  background:
-    conic-gradient(
-      var(--bright) 0 67%,
-      rgba(255, 255, 255, 0.28) 67% 100%
-    );
-
+  background: conic-gradient(
+    var(--bright) 0 67%,
+    rgba(255, 255, 255, 0.28) 67% 100%
+  );
   position: relative;
 }
 
@@ -695,11 +646,9 @@ h2 em {
 
 .project-info {
   padding: 55px 50px;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
-
   min-width: 0;
   overflow-wrap: break-word;
 }
@@ -748,22 +697,16 @@ h2 em {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-
   width: 46px;
   height: 46px;
-
   border: 0;
   border-radius: 50%;
-
   background: var(--navy);
   color: white;
-
   font-size: 1.2rem;
   cursor: pointer;
   z-index: 3;
-
-  box-shadow:
-    0 7px 18px rgba(0, 60, 100, 0.2);
+  box-shadow: 0 7px 18px rgba(0, 60, 100, 0.2);
 }
 
 .carousel-btn:hover {
@@ -812,24 +755,15 @@ h2 em {
 ========================================= */
 
 .thomas-visual {
-  background:
-    linear-gradient(
-      135deg,
-      #07558c,
-      #24b9ee
-    );
-
+  background: linear-gradient(135deg, #07558c, #24b9ee);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 15px;
-
   padding: 55px 25px 25px;
-
   min-width: 0;
   min-height: 420px;
-
   position: relative;
 }
 
@@ -845,7 +779,6 @@ h2 em {
   width: 100%;
   max-width: 560px;
   min-width: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -876,16 +809,12 @@ h2 em {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-
   width: 36px;
   height: 36px;
-
   border: none;
   border-radius: 50%;
-
   background: white;
   color: var(--navy);
-
   font-size: 20px;
   cursor: pointer;
   z-index: 2;
@@ -912,10 +841,8 @@ h2 em {
 .slide-dot {
   width: 8px;
   height: 8px;
-
   border: none;
   border-radius: 50%;
-
   background: rgba(255, 255, 255, 0.55);
   cursor: pointer;
 }
@@ -943,22 +870,14 @@ h2 em {
 
 .blog-card {
   min-height: 330px;
-
   background: rgba(255, 255, 255, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 22px;
-
   padding: 30px;
-
   display: flex;
   flex-direction: column;
-
-  box-shadow:
-    0 10px 35px rgba(0, 70, 110, 0.08);
-
-  transition:
-    transform 0.25s,
-    box-shadow 0.25s;
+  box-shadow: 0 10px 35px rgba(0, 70, 110, 0.08);
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .blog-card:hover {
@@ -1018,11 +937,9 @@ h2 em {
   width: min(1180px, calc(100% - 40px));
   margin: 30px auto 100px;
   padding: 70px;
-
   border-radius: 30px;
   background: var(--navy);
   color: white;
-
   display: grid;
   grid-template-columns: 1fr 0.8fr;
   gap: 80px;
@@ -1050,15 +967,11 @@ h2 em {
 footer {
   background: #031f34;
   color: #b8d4df;
-
-  padding:
-    30px max(20px, calc((100% - 1180px) / 2));
-
+  padding: 30px max(20px, calc((100% - 1180px) / 2));
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-
   font-size: 0.78rem;
 }
 
@@ -1111,8 +1024,6 @@ footer {
   .section-intro {
     justify-self: start;
   }
-
-  /* Important project alignment fix */
 
   .project-card.active {
     grid-template-columns: 1fr;
@@ -1242,17 +1153,24 @@ footer {
 
 }
 
-/* IMAGE LIGHTBOX */
 
+/* =========================================
+   25. PROJECT IMAGE LIGHTBOX
+========================================= */
 
 .lightbox {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 99999;
-  background: rgba(0, 0, 0, 0.94);
+
+  /* Above every website element */
+  z-index: 999999;
+
+  background: rgba(0, 0, 0, 0.95);
+
   justify-content: center;
   align-items: center;
+
   padding: 25px;
 }
 
@@ -1260,24 +1178,37 @@ footer {
   display: flex;
 }
 
-.lightbox img {
-  max-width: 90%;
-  max-height: 90vh;
+.lightbox-image {
+  display: block;
+
+  max-width: 90vw;
+  max-height: 85vh;
+
   width: auto;
   height: auto;
+
   object-fit: contain;
+
+  border-radius: 12px;
+
   cursor: default;
 }
 
 .lightbox-close {
   position: absolute;
-  top: 20px;
+
+  top: 18px;
   right: 30px;
+
   color: white;
-  font-size: 40px;
+  font-size: 42px;
+
   background: none;
   border: none;
+
   cursor: pointer;
+
+  z-index: 1000000;
 }
 
 .project-slide {
