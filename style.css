@@ -1241,33 +1241,35 @@ footer {
 
 /* FIX MAIN LOGO CIRCLE */
 
+
+/* FIX MAIN LOGO BACKGROUND */
+
 .hero-logo {
-  width: 350px;
-  height: 350px;
+    width: 350px;
+    height: 350px;
 
-  border-radius: 50%;
-  background: #ffffff;
+    border-radius: 10px;
+    background: #ffffff;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  overflow: visible;
+    overflow: visible;
 
-  transform-style: preserve-3d;
-  will-change: transform;
+    transform-style: preserve-3d;
+    will-change: transform;
 
-  box-shadow: 0 25px 60px rgba(0, 48, 91, 0.25);
+    box-shadow: 0 25px 60px rgba(0, 48, 91, 0.18);
 }
 
 .hero-logo img {
-  width: 85%;
-  height: auto;
+    width: 85%;
+    height: auto;
 
-  max-width: 100%;
-  object-fit: contain;
-  object-position: center;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
 
-  transform: rotate(5deg);
+    transform: rotate(5deg);
 }
-
