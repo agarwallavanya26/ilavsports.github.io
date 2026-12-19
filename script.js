@@ -159,3 +159,58 @@ document.querySelectorAll(".project-card").forEach(card => {
 showProject(0);
 
 
+/* =========================================
+   PROJECT IMAGE LIGHTBOX
+========================================= */
+
+const lightbox = document.createElement("div");
+
+lightbox.className = "lightbox";
+
+lightbox.innerHTML = `
+  <button class="lightbox-close">&times;</button>
+  <img src="" alt="Enlarged project image">
+`;
+
+document.body.appendChild(lightbox);
+
+const lightboxImage = lightbox.querySelector("img");
+const closeButton = lightbox.querySelector(".lightbox-close");
+
+// Open image
+document.querySelector(".carousel").addEventListener("click", function(e) {
+
+  const clickedImage = e.target.closest("img");
+
+  if (!clickedImage) return;
+
+  e.preventDefault();
+
+  lightboxImage.src = clickedImage.src;
+  lightboxImage.alt = clickedImage.alt || "Project image";
+
+  lightbox.classList.add("show");
+
+});
+
+// Close using cross
+closeButton.addEventListener("click", function() {
+  lightbox.classList.remove("show");
+});
+
+// Close by clicking outside image
+lightbox.addEventListener("click", function(e) {
+  if (e.target === lightbox) {
+    lightbox.classList.remove("show");
+  }
+});
+
+// Close using Escape
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    lightbox.classList.remove("show");
+  }
+});
+
+
+
