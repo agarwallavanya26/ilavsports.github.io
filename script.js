@@ -203,43 +203,40 @@ document.addEventListener("keydown", function(e) {
 showProject(0);
 
 
+
 /* =========================================
-   HERO LOGO - MOUSE FOLLOW EFFECT
+   HERO LOGO - CURSOR MOVEMENT
 ========================================= */
 
+const heroArt = document.querySelector(".hero-art");
 const heroLogo = document.querySelector(".hero-logo");
 
-const heroArt = document.querySelector(".hero-art");
+if (heroArt && heroLogo) {
 
-if (heroLogo && heroArt) {
-
-  heroArt.addEventListener("mousemove", (e) => {
+  heroArt.addEventListener("pointermove", (e) => {
 
     const rect = heroArt.getBoundingClientRect();
 
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
 
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
+    const moveX = (x - 0.5) * 25;
+    const moveY = (y - 0.5) * 25;
 
-    const rotateY = ((x - centerX) / centerX) * 12;
-    const rotateX = ((centerY - y) / centerY) * 12;
+    const rotateY = (x - 0.5) * 14;
+    const rotateX = (0.5 - y) * 14;
 
-    heroLogo.style.transform =
-      `rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotate(-5deg) scale(1.04)`;
-
-    heroLogo.style.transition = "transform 0.1s ease-out";
-
+    heroLogo.style.transform = `
+      translate3d(${moveX}px, ${moveY}px, 0)
+      rotateX(${rotateX}deg)
+      rotateY(${rotateY}deg)
+      rotate(-5deg)
+      scale(1.04)
+    `;
   });
 
-  heroArt.addEventListener("mouseleave", () => {
-
+  heroArt.addEventListener("pointerleave", () => {
     heroLogo.style.transform = "rotate(-5deg)";
-
-    heroLogo.style.transition = "transform 0.5s ease";
-
   });
 
 }
-
