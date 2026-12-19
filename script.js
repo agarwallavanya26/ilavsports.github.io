@@ -97,9 +97,10 @@ document.querySelectorAll(".project-card").forEach(card => {
       slide.classList.toggle("active", i === currentSlide);
     });
 
-    slideDots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === currentSlide);
-    });
+slideDots.forEach((dot, i) => {
+  dot.classList.toggle("active", i === currentSlide);
+  dot.setAttribute("aria-current", i === currentSlide ? "true" : "false");
+});
 
   }
 
