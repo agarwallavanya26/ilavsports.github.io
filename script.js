@@ -1,19 +1,15 @@
 /* =========================================
    ILAV SPORTS
-   PROJECT CAROUSEL
+   MAIN PROJECT CAROUSEL
 ========================================= */
 
 const cards = document.querySelectorAll(".project-card");
+const dots = document.querySelectorAll(".dots .dot");
 
-const dots = document.querySelectorAll(".dot");
-
-const prevButton = document.querySelector(".prev");
-
-const nextButton = document.querySelector(".next");
-
+const prevButton = document.querySelector(".carousel-btn.prev");
+const nextButton = document.querySelector(".carousel-btn.next");
 
 let currentProject = 0;
-
 let autoPlayTimer;
 
 
@@ -23,130 +19,127 @@ let autoPlayTimer;
 
 function showProject(index) {
 
-  /*
-    This makes sure the carousel
-    loops back around.
-  */
-
   currentProject =
     (index + cards.length) % cards.length;
 
-
-  /*
-    Show only the current project
-  */
-
   cards.forEach((card, i) => {
-
     card.classList.toggle(
       "active",
       i === currentProject
     );
-
   });
 
-
-  /*
-    Update the little dots
-  */
-
   dots.forEach((dot, i) => {
-
     dot.classList.toggle(
       "active",
       i === currentProject
     );
-
   });
 
 }
 
 
 /* =========================================
-   PREVIOUS BUTTON
+   MAIN CAROUSEL BUTTONS
 ========================================= */
 
-prevButton.addEventListener(
-  "click",
-  () => {
+prevButton.addEventListener("click", () => {
+  showProject(currentProject - 1);
+  restartAutoPlay();
+});
 
-    showProject(
-      currentProject - 1
-    );
+nextButton.addEventListener("click", () => {
+  showProject(currentProject + 1);
+  restartAutoPlay();
+});
 
-    restartAutoPlay();
-
-  }
-);
-
-
-/* =========================================
-   NEXT BUTTON
-========================================= */
-
-nextButton.addEventListener(
-  "click",
-  () => {
-
-    showProject(
-      currentProject + 1
-    );
-
-    restartAutoPlay();
-
-  }
-);
-
-
-/* =========================================
-   DOT BUTTONS
-========================================= */
 
 dots.forEach((dot, index) => {
-
-  dot.addEventListener(
-    "click",
-    () => {
-
-      showProject(index);
-
-      restartAutoPlay();
-
-    }
-  );
-
+  dot.addEventListener("click", () => {
+    showProject(index);
+    restartAutoPlay();
+  });
 });
 
 
 /* =========================================
-   AUTOMATIC CAROUSEL
+   MAIN CAROUSEL AUTO PLAY
 ========================================= */
 
 function startAutoPlay() {
 
-  autoPlayTimer =
-    setInterval(() => {
+  autoPlayTimer = setInterval(() => {
+    showProject(currentProject + 1);
+  }, 6000);
 
-      showProject(
-        currentProject + 1
-      );
+}
 
-    }, 6000);
-
+function restartAutoPlay() {
+  clearInterval(autoPlayTimer);
+  startAutoPlay();
 }
 
 
 /* =========================================
-   RESTART TIMER
+   THOMAS CUP IMAGE CAROUSEL
 ========================================= */
 
-function restartAutoPlay() {
+document.querySelectorAll(".project-card").forEach(card => {
 
-  clearInterval(autoPlayTimer);
+  const slides = card.querySelectorAll(".project-slide");
+  const slideDots = card.querySelectorAll(".slide-dot");
 
-  startAutoPlay();
+  const slidePrev = card.querySelector(".slide-prev");
+  const slideNext = card.querySelector(".slide-next");
 
-}
+  if (!slides.length || !slidePrev || !slideNext) {
+    return;
+  }
+
+  let currentSlide = 0;
+
+
+  function showSlide(index) {
+
+    currentSlide =
+      (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle(
+        "active",
+        i === currentSlide
+      );
+    });
+
+    slideDots.forEach((dot, i) => {
+      dot.classList.toggle(
+        "active",
+        i === currentSlide
+      );
+    });
+
+  }
+
+
+  slidePrev.addEventListener("click", () => {
+    showSlide(currentSlide - 1);
+  });
+
+  slideNext.addEventListener("click", () => {
+    showSlide(currentSlide + 1);
+  });
+
+
+  slideDots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showSlide(index);
+    });
+  });
+
+
+  showSlide(0);
+
+});
 
 
 /* =========================================
@@ -154,5 +147,4 @@ function restartAutoPlay() {
 ========================================= */
 
 showProject(0);
-
 startAutoPlay();
