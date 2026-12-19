@@ -67,11 +67,7 @@ dots.forEach((dot, index) => {
 ========================================= */
 
 function startAutoPlay() {
-
-  autoPlayTimer = setInterval(() => {
-    showProject(currentProject + 1);
-  }, 6000);
-
+  // Automatic switching disabled
 }
 
 function restartAutoPlay() {
